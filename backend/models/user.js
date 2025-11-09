@@ -4,12 +4,13 @@ const userSchema = new mongoose.Schema({
     firstName: { type: String, required: true },
 
     lastName: { type: String, required: true },
-
+    bio: {type:String, default:""},
     email: { type: String, required: true, unique: true },
-
     password: { type: String, required: true },
     role: { type: String, enum: ["user", "admin"], default: "user" }, 
     createdAt: { type: Date, default: Date.now },
+    followers: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+  following: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
 });
 
 

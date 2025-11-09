@@ -6,9 +6,9 @@ import CreateBlogPage from "./pages/CreateBlogPage"
 import ProfilePage from "./pages/ProfilePage"
 import SignInPage from "./pages/SignInPage"
 import SignUpPage from "./pages/SignUpPage"
-import "./App.css"
 import AdminDashboard from "./pages/AdminDashboard"
-
+import EditProfile from "./pages/EditProfile"
+import EditBlog from "./pages/EditBlog"
 function App() {
   return (
     <ThemeProvider>
@@ -19,8 +19,11 @@ function App() {
             <Route path="/blog/:id" element={<BlogDetailPage />} />
             <Route path="/create" element={<CreateBlogPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/edit-profile" element={<EditProfile />} />
             <Route path="/auth/signin" element={<SignInPage />} />
             <Route path="/auth/signup" element={<SignUpPage />} />
+            <Route path="/edit-blog/:id" element={<EditBlog />} />
+            <Route path="/profile/:id" element={<ProfilePage />} />
             <Route path="/admin" element={<AdminDashboard/>} />
           </Routes>
         </div>
